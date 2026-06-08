@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>About the Photographers - Polaroid Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary-bg: #FAF9F6;
+            --secondary-text: #2C2C2C;
+            --accent-sepia: #D4C4A8;
+            --highlight-cream: #F5F3F0;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--secondary-text);
+            line-height: 1.6;
+        }
+        
+        .gallery-title {
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+        }
+        
+        .photographer-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .photographer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .photographer-name {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-text);
+        }
+        
+        .style-tag {
+            background-color: var(--accent-sepia);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .year-badge {
+            background-color: var(--secondary-text);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+        }
+        
+        .back-button {
+            background-color: var(--accent-sepia);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-button:hover {
+            background-color: #C4B498;
+            transform: translateX(-4px);
+        }
+        
+        .image-preview {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="gallery-title text-4xl text-gray-800 mb-2">About the Photographers</h1>
+                    <p class="text-gray-600">Discover the artistic vision behind each Polaroid</p>
+                </div>
+                <a href="index.html" class="back-button">
+                    ← Back to Gallery
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Daido Moriyama -->
+            <div class="photographer-card p-6 fade-in" style="animation-delay: 0.1s;">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="photographer-name">Daido Moriyama</h2>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="style-tag">Street Photography</span>
+                            <span class="year-badge">1970s-1980s</span>
+                        </div>
+                    </div>
+                    <img src="resources/polaroids/moriyama_01.png" alt="Moriyama example" class="image-preview"/>
+                </div>
+                
+                <p class="text-gray-700 mb-4">
+                    Master of gritty, high-contrast black and white street photography. Moriyama pioneered the &#34;are-bure-boke&#34; 
+                    (grainy, blurry, out-of-focus) aesthetic that revolutionized Japanese photography.
+                </p>
+                
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>Key Characteristics:</strong></p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>High contrast black and white imagery</li>
+                        <li>Intentional grain and blur effects</li>
+                        <li>Urban street scenes with mysterious atmosphere</li>
+                        <li>Are-bure-boke (rough, blurred, out-of-focus) style</li>
+                        <li>Captures everyday moments made unfamiliar</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-4 p-3 bg-gray-50 rounded text-sm italic">
+                    &#34;I try to photograph what people see but don&#39;t notice – something mysterious and unknown in everyday life.&#34;
+                </div>
+            </div>
+
+            <!-- Nobuyoshi Araki -->
+            <div class="photographer-card p-6 fade-in" style="animation-delay: 0.2s;">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="photographer-name">Nobuyoshi Araki</h2>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="style-tag">Intimate Diary</span>
+                            <span class="year-badge">1980s-1990s</span>
+                        </div>
+                    </div>
+                    <img src="resources/polaroids/araki_01.png" alt="Araki example" class="image-preview"/>
+                </div>
+                
+                <p class="text-gray-700 mb-4">
+                    Prolific and often controversial photographer known for intimate diary-style imagery. Araki&#39;s work spans 
+                    from delicate floral studies to provocative kinbaku (rope bondage) art.
+                </p>
+                
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>Key Characteristics:</strong></p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Personal diary aesthetic</li>
+                        <li>Delicate floral photography</li>
+                        <li>Kinbaku-inspired artistic restraint</li>
+                        <li>Intimate, nostalgic mood</li>
+                        <li>1980s film quality with subtle fading</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-4 p-3 bg-gray-50 rounded text-sm italic">
+                    &#34;Photography is some kind of visual diary. I tie women&#39;s bodies up because I know their souls can&#39;t be tied.&#34;
+                </div>
+            </div>
+
+            <!-- Mika Ninagawa -->
+            <div class="photographer-card p-6 fade-in" style="animation-delay: 0.3s;">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="photographer-name">Mika Ninagawa</h2>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="style-tag">Vivid Color</span>
+                            <span class="year-badge">2000s-present</span>
+                        </div>
+                    </div>
+                    <img src="resources/polaroids/ninagawa_01.png" alt="Ninagawa example" class="image-preview"/>
+                </div>
+                
+                <p class="text-gray-700 mb-4">
+                    Contemporary photographer and film director known for her explosive use of color. Ninagawa&#39;s &#34;Ninagawa Color&#34; 
+                    style blurs the boundary between reality and fantasy.
+                </p>
+                
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>Key Characteristics:</strong></p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Hyper-saturated colors</li>
+                        <li>Explosive floral compositions</li>
+                        <li>&#34;Ninagawa Color&#34; signature style</li>
+                        <li>Reality and fantasy intersection</li>
+                        <li>Dramatic, theatrical lighting</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-4 p-3 bg-gray-50 rounded text-sm italic">
+                    &#34;Fantasy links back to reality. That overlapping boundary fascinates me. It&#39;s like an inner journey.&#34;
+                </div>
+            </div>
+
+            <!-- Hiroshi Sugimoto -->
+            <div class="photographer-card p-6 fade-in" style="animation-delay: 0.4s;">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="photographer-name">Hiroshi Sugimoto</h2>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="style-tag">Minimalist</span>
+                            <span class="year-badge">1980s-present</span>
+                        </div>
+                    </div>
+                    <img src="resources/polaroids/sugimoto_01.png" alt="Sugimoto example" class="image-preview"/>
+                </div>
+                
+                <p class="text-gray-700 mb-4">
+                    Master of minimalist seascapes and long exposure photography. Sugimoto&#39;s work embodies Eastern zen philosophy 
+                    through seemingly simple compositions that reveal infinite variations.
+                </p>
+                
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>Key Characteristics:</strong></p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Minimalist horizon line compositions</li>
+                        <li>Long exposure techniques</li>
+                        <li>Eastern zen aesthetic</li>
+                        <li>Black and white tonal mastery</li>
+                        <li>Infinite variations within simplicity</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-4 p-3 bg-gray-50 rounded text-sm italic">
+                    &#34;The human eye can only adapt to long exposure. From birth until death, our eyes have just this one exposure time.&#34;
+                </div>
+            </div>
+
+            <!-- Diane Arbus -->
+            <div class="photographer-card p-6 fade-in" style="animation-delay: 0.5s;">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="photographer-name">Diane Arbus</h2>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="style-tag">Portrait</span>
+                            <span class="year-badge">1960s-1970s</span>
+                        </div>
+                    </div>
+                    <img src="resources/polaroids/arbus_01.png" alt="Arbus example" class="image-preview"/>
+                </div>
+                
+                <p class="text-gray-700 mb-4">
+                    Revolutionary portrait photographer who dared to visualize unusual subjects. Arbus&#39;s work challenges conventional 
+                    ideas about normality and reveals the humanity in everyone.
+                </p>
+                
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>Key Characteristics:</strong></p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Unusual and unconventional subjects</li>
+                        <li>Direct, intimate gaze</li>
+                        <li>Black and white documentary style</li>
+                        <li>Psychological depth and vulnerability</li>
+                        <li>Challenge to conventional beauty standards</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-4 p-3 bg-gray-50 rounded text-sm italic">
+                    &#34;In a world full of danger, to be a potentially seeable object is to be constantly exposed to danger.&#34;
+                </div>
+            </div>
+
+            <!-- Ansel Adams -->
+            <div class="photographer-card p-6 fade-in" style="animation-delay: 0.6s;">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="photographer-name">Ansel Adams</h2>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="style-tag">Landscape</span>
+                            <span class="year-badge">1920s-1980s</span>
+                        </div>
+                    </div>
+                    <img src="resources/polaroids/adams_01.png" alt="Adams example" class="image-preview"/>
+                </div>
+                
+                <p class="text-gray-700 mb-4">
+                    Legendary landscape photographer and environmentalist who revolutionized photography through his Zone System. 
+                    Adams captured the sublime majesty of the American wilderness with technical perfection.
+                </p>
+                
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>Key Characteristics:</strong></p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Zone System tonal mastery</li>
+                        <li>Majestic wilderness landscapes</li>
+                        <li>Perfect tonal range control</li>
+                        <li>Environmental conservation themes</li>
+                        <li>Technical precision and pre-visualization</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-4 p-3 bg-gray-50 rounded text-sm italic">
+                    &#34;Dodging and burning are steps to take care of mistakes God made in establishing tonal relationships.&#34;
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Overview -->
+        <div class="mt-12 text-center">
+            <h3 class="gallery-title text-2xl mb-4">Experience the Gallery</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-6">
+                Each Polaroid in the interactive gallery represents a unique artistic vision. Drag them around, shuffle their 
+                arrangement, or flip them to discover more about the photographers and their distinctive styles.
+            </p>
+            <a href="index.html" class="back-button text-lg px-6 py-3">
+                ← Return to Interactive Gallery
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">
+                © 2025 Nostalgic Polaroid Gallery. A tribute to the masters of photography.
+            </p>
+        </div>
+    </footer>
+
+</body></html>

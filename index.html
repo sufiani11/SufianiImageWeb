@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Nostalgic Polaroid Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary-bg: #FAF9F6;
+            --secondary-text: #2C2C2C;
+            --accent-sepia: #D4C4A8;
+            --highlight-cream: #F5F3F0;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--secondary-text);
+            overflow-x: hidden;
+        }
+
+        .gallery-title {
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+        }
+
+        .polaroid-card {
+            position: absolute;
+            cursor: grab;
+            transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            background: white;
+            padding: 12px 12px 40px 12px;
+            width: 200px;
+            height: 240px;
+            will-change: transform, left, top;
+        }
+
+        .polaroid-card:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .polaroid-card.dragging {
+            cursor: grabbing;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+            transition: none;
+        }
+
+        .polaroid-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 2px;
+            pointer-events: none;
+            background: var(--highlight-cream);
+        }
+
+        .polaroid-caption {
+            font-family: 'Crimson Text', serif;
+            font-style: italic;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: center;
+            color: var(--secondary-text);
+            pointer-events: none;
+        }
+
+        .polaroid-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            pointer-events: none;
+        }
+
+        .polaroid-front {
+            backface-visibility: hidden;
+        }
+
+        .photographer-name {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary-text);
+        }
+
+        .photographer-style {
+            font-size: 10px;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .photographer-year {
+            font-size: 9px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .header-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(44, 44, 44, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .header-bar.hidden {
+            transform: translateY(-100%);
+        }
+
+        .mode-button {
+            transition: all 0.3s ease;
+            border: 1px solid var(--accent-sepia);
+            color: var(--secondary-text);
+        }
+
+        .mode-button:hover {
+            background-color: var(--accent-sepia);
+            color: white;
+        }
+
+        .mode-button.active {
+            background-color: var(--secondary-text);
+            color: white;
+            border-color: var(--secondary-text);
+        }
+
+        .shuffle-button {
+            background-color: var(--accent-sepia);
+            color: white;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .shuffle-button:hover {
+            background-color: #C4B498;
+            transform: scale(1.05);
+        }
+
+        .gallery-canvas {
+            min-height: 100vh;
+            padding: 120px 40px 40px 40px;
+            position: relative;
+        }
+
+        .fade-in {
+            opacity: 0;
+        }
+
+        .hint-bar {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            background: rgba(44, 44, 44, 0.75);
+            color: #fff;
+            font-size: 12px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <header class="header-bar" id="headerBar">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h1 class="gallery-title text-2xl text-gray-800">Nostalgic Polaroid Gallery</h1>
+                    <p class="text-sm text-gray-600 mt-1">Drag, shuffle, and explore iconic photographer styles</p>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Mode Switcher -->
+                    <div class="flex space-x-2">
+                        <button class="mode-button active px-3 py-1 rounded text-sm" data-mode="freeform">Free-form</button>
+                        <button class="mode-button px-3 py-1 rounded text-sm" data-mode="grid">Grid</button>
+                        <button class="mode-button px-3 py-1 rounded text-sm" data-mode="slideshow">Slideshow</button>
+                    </div>
+
+                    <!-- Shuffle Button -->
+                    <button class="shuffle-button px-4 py-2 rounded text-sm font-medium" id="shuffleButton">
+                        &#10024; Shuffle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Gallery Canvas -->
+    <main class="gallery-canvas freeform-mode" id="galleryCanvas">
+        <!-- Polaroid Cards will be dynamically generated here -->
+    </main>
+
+    <!-- Hint -->
+    <div class="hint-bar" id="hintBar">Drag to move &nbsp;&middot;&nbsp; Double-click to flip &nbsp;&middot;&nbsp; Space to shuffle</div>
+
+    <!-- About Page Link -->
+    <footer class="fixed bottom-4 right-4 z-30">
+        <a href="about.html" class="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+            About the Photographers &rarr;
+        </a>
+    </footer>
+
+    <script src="gallery.js"></script>
+</body>
+</html>
